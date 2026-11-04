@@ -8,6 +8,9 @@ set_target_properties(plt_stub_def PROPERTIES OUTPUT_NAME def)
 add_executable(plt_stub_mutatee mutatee.c)
 set_target_properties(plt_stub_mutatee PROPERTIES OUTPUT_NAME mutatee)
 target_link_libraries(plt_stub_mutatee PRIVATE plt_stub_def)
+# The call to plt_target has to go through a PLT stub, which a toolchain that
+# defaults to -fno-plt would not make.
+target_compile_options(plt_stub_mutatee PRIVATE -fplt)
 # So that the mutatee can be run by hand from here to confirm it works.  It is
 # not what lets Dyninst find libdef.so: dependency resolution does not read the
 # target's DT_RPATH or DT_RUNPATH, which is why the test puts this directory
