@@ -36,12 +36,8 @@ foreach(_s no-deps deps)
     COMMAND plt_stub_test ${_s}
     WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
   )
-  # Not needed -- nothing here instruments, so the runtime library is never
-  # loaded -- but BPatch's constructor complains on stderr without it, and that
-  # complaint in a CI log reads like a broken test.  Ask the imported target
-  # rather than deriving a path from Dyninst_DIR: the library directory is not
-  # always two levels above the config directory, and the .so symlink is not
-  # always installed.
+  # The test doesn't need it, but BPatch's constructor prints a warning
+  # without it.
   set_property(
     TEST dyninstAPI_plt_stub_lookup_${_s}
     PROPERTY ENVIRONMENT "DYNINSTAPI_RT_LIB=$<TARGET_FILE:Dyninst::dyninstAPI_RT>"
