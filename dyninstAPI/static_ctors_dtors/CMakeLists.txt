@@ -13,5 +13,5 @@ dyninst_add_test(
   REQUIRES static_exe static_rewrite
   PROPERTIES
     PASS_REGULAR_EXPRESSION "Foo\nHello\n~Foo"
-    ENVIRONMENT "DYNINSTAPI_RT_LIB=${Dyninst_DIR}/../../libdyninstAPI_RT.a"
+    ENVIRONMENT "DYNINSTAPI_RT_LIB=$<TARGET_FILE:Dyninst::dyninstAPI_RT_static>"
 )
