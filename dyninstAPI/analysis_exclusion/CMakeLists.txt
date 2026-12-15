@@ -23,7 +23,7 @@ set_target_properties(
 )
 
 # So that a run by hand skips the live-process scenarios too; under ctest,
-# REQUIRES live_process below skips them.
+# REQUIRES dynamic below skips them.
 if(DYNINST_ENABLE_DYNAMIC_TESTS)
   set(_dynamic 1)
 else()
@@ -52,7 +52,7 @@ set(_live_scenarios create attach dlopen)
 foreach(_s IN LISTS _file_scenarios _live_scenarios)
   set(_requires)
   if(_s IN_LIST _live_scenarios)
-    set(_requires live_process)
+    set(_requires dynamic)
   endif()
   # Dyninst's runtime library, which every scenario needs.
   dyninst_add_test(

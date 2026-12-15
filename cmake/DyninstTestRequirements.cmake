@@ -12,7 +12,7 @@ dyninst_test_requirement(
 )
 
 dyninst_test_requirement(
-  live_process
+  dynamic
   WHEN DYNINST_ENABLE_DYNAMIC_TESTS
   REASON "needs a live process (DYNINST_ENABLE_DYNAMIC_TESTS=OFF)"
 )
