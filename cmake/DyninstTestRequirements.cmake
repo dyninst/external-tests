@@ -1,25 +1,17 @@
 # The requirements tests name in dyninst_add_test(... REQUIRES ...). See
 # DyninstAddTest.cmake. Each condition is evaluated where the test is added.
+#
+# DyninstCommonTestRequirements.cmake, from Dyninst, defines the ones every Dyninst
+# repository can use: test_binaries, dynamic, static_exe, codegen:<arch>, host:<arch>
+# and native. The ones below are this repository's own.
 
 include_guard(GLOBAL)
 
 include(DyninstAddTest)
+include(DyninstCommonTestRequirements)
 
-dyninst_test_requirement(
-  static_exe
-  WHEN DYNINST_ENABLE_STATIC_TESTS
-  REASON "needs static executables (DYNINST_ENABLE_STATIC_TESTS=OFF)"
-)
-
-dyninst_test_requirement(
-  dynamic
-  WHEN DYNINST_ENABLE_DYNAMIC_TESTS
-  REASON "needs a live process (DYNINST_ENABLE_DYNAMIC_TESTS=OFF)"
-)
-
-cmake_host_system_information(RESULT DYNINST_TEST_HOST_ARCH QUERY OS_PLATFORM)
 dyninst_test_requirement(
   static_rewrite
-  WHEN NOT DYNINST_TEST_HOST_ARCH STREQUAL "aarch64"
-  REASON "Dyninst cannot rewrite static executables on aarch64"
+  WHEN NOT DYNINST_CODEGEN_ARCH_AARCH64
+  REASON "Dyninst cannot rewrite static executables for aarch64"
 )
