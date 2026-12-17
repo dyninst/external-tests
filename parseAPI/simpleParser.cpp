@@ -15,8 +15,7 @@ int main(int argc, char* argv[]) {
 	std::cerr << "failed to create symtab object\n";
 	return -1;
     }
-    auto* co = new dp::CodeObject(sts);
-    co->parse();
+    new dp::CodeObject(sts);  // the constructor parses the binary
   } catch(std::exception &e) {
     std::cerr << e.what() << '\n';
     return -1;
