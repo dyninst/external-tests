@@ -1,7 +1,7 @@
 /* One mutatee, three modes:
  *   (none)  print and exit promptly          -- create, rewrite
  *   wait    print and stay alive             -- attach
- *   dlopen  stay alive, then dlopen plugins  -- dlopen
+ *   dlopen  wait for dlopen.go, then dlopen  -- dlopen
  */
 #include <stdio.h>
 #include <string.h>
@@ -19,7 +19,11 @@ int main(int argc, char **argv)
     fflush(stdout);
 
     if (!strcmp(mode, "dlopen"))  {
-        sleep(2);                          /* let the mutator attach first */
+        /* The mutator creates dlopen.go once it has attached, so the
+         * plugins are loaded after the attach however long it takes.
+         * Give up waiting after 60 s. */
+        for (int i = 0; i < 6000 && access("dlopen.go", F_OK) != 0; i++)
+            usleep(10000);
         void *a = dlopen("./libplugA.so", RTLD_NOW);
         void *b = dlopen("./libplugB.so", RTLD_NOW);
         printf("    mutatee: dlopen A=%s B=%s\n", a?"ok":"fail", b?"ok":"fail");

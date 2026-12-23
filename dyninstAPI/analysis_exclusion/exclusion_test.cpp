@@ -626,6 +626,13 @@ static void sceneDlopen(Tally &t, BPatch &bpatch, bool exclude)
     t.check(findObj(img, "libplugA") == nullptr,
             "plugins not yet loaded at attach time");
 
+    // The mutatee waits for this file before it loads the plugins.
+    std::FILE *go{std::fopen("dlopen.go", "w")};
+    t.check(go != nullptr, "created dlopen.go");
+    if (go != nullptr)  {
+        std::fclose(go);
+    }
+
     proc->continueExecution();
     for (int i = 0; i < 300; i++)  {
         if (findObj(img, "libplugA") && findObj(img, "libplugB"))
