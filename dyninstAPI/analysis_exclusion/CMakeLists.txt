@@ -51,8 +51,13 @@ set(_file_scenarios rewrite rewrite-dep reopen)
 set(_live_scenarios create attach dlopen)
 foreach(_s IN LISTS _file_scenarios _live_scenarios)
   set(_requires)
+  # Every scenario but reopen, which only opens files, runs code that Dyninst
+  # generated.
+  if(NOT _s STREQUAL "reopen")
+    list(APPEND _requires native)
+  endif()
   if(_s IN_LIST _live_scenarios)
-    set(_requires dynamic)
+    list(APPEND _requires dynamic)
   endif()
   # Dyninst's runtime library, which every scenario needs.
   dyninst_add_test(

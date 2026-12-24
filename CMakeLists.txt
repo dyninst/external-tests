@@ -1,13 +1,6 @@
 cmake_minimum_required(VERSION 3.14.0 FATAL_ERROR)
 project(Dyninst-External-Tests)
 
-# Not all systems have static libs (e.g., libc.a)
-option(
-  DYNINST_ENABLE_STATIC_TESTS
-  "Enable building and executing statically-linked tests"
-  ON
-)
-
 # Tests that drive a live process (create, attach, dlopen) need ProcControl.
 # Turning this off leaves the tests that only rewrite files on disk.
 option(

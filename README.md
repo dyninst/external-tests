@@ -42,13 +42,24 @@ so tests have no `TYPE`.
 
 ### Requirements
 
-The requirements are defined in `cmake/DyninstTestRequirements.cmake`,
-each with the reason a test prints when it is not met:
+Most requirements come from Dyninst, in
+`cmake/common/ctest/DyninstCommonTestRequirements.cmake`, so they mean the
+same in both repositories; `cmake/DyninstTestRequirements.cmake` adds this
+repository's own.  Each has the reason a test prints when it is not met:
 
 | Requirement      | Met when                                  |
 | :--------------- | :---------------------------------------- |
-| `static_exe`     | `DYNINST_ENABLE_STATIC_TESTS`             |
-| `static_rewrite` | the host is not aarch64                   |
+| `test_binaries`  | a test_binaries checkout is found         |
+| `dynamic`        | `DYNINST_ENABLE_DYNAMIC_TESTS`            |
+| `static_exe`     | the toolchain links static executables    |
+| `codegen:<arch>` | Dyninst generates code for `<arch>`       |
+| `host:<arch>`    | Dyninst was built on `<arch>`             |
+| `native`         | Dyninst generates code for the host       |
+| `static_rewrite` | Dyninst does not generate code for aarch64 |
+
+[`cmake/common/README.md`](cmake/common/README.md) describes the shared
+ones, and how `DYNINST_TEST_BINARIES_DIR` finds test_binaries.  No test
+here uses it yet.
 
 ## Formatting the CMake files
 
