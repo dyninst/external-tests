@@ -1,7 +1,7 @@
 project(proccontrol)
 
-add_executable(proccontrol_insertion_operators insertion_operators.cpp)
+dyninst_add_executable(proccontrol_insertion_operators insertion_operators.cpp)
 target_link_libraries(proccontrol_insertion_operators PRIVATE Dyninst::pcontrol)
 
-add_executable(proccontrol_includes includes.cpp)
+dyninst_add_executable(proccontrol_includes includes.cpp)
 target_link_libraries(proccontrol_includes PRIVATE Dyninst::pcontrol)
