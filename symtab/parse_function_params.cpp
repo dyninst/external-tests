@@ -29,9 +29,9 @@ int main(int argc, char **argv) {
           return -1;
     }
 
-    for (auto i : funcs) {
+    for (auto f : funcs) {
       std::vector<st::Symbol *> syms;
-      i->getSymbols(syms);
+      f->getSymbols(syms);
       bool global = false;
       for (auto j : syms) {
         if (j->getLinkage() == st::Symbol::SL_GLOBAL ||
@@ -47,8 +47,8 @@ int main(int argc, char **argv) {
 
       // iterate through all the parameters
       std::vector<st::localVar *> lvars;
-      if (i->getParams(lvars) == false) {
-        std::cerr << "Func: " << i->getName() << ": "
+      if (f->getParams(lvars) == false) {
+        std::cerr << "Func: " << f->getName() << ": "
                   << obj->printError(obj->getLastSymtabError()) << '\n';
         continue;
       }

@@ -28,6 +28,8 @@
 #include "StackMod.h"
 
 int main() {
-	BPatch_addressSpace *adrs;
-	adrs->findOrCreateBPFunc(nullptr,nullptr);
+	// Never run. A volatile null pointer keeps the call well-defined and in.
+	BPatch_addressSpace *volatile adrs = nullptr;
+	if (adrs)
+		adrs->findOrCreateBPFunc(nullptr,nullptr);
 }
