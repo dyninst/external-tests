@@ -21,6 +21,8 @@ list(
   "${CMAKE_CURRENT_SOURCE_DIR}/cmake/common/gersemi"
   "${CMAKE_CURRENT_SOURCE_DIR}/cmake/common/warnings"
 )
+# The largest stack frame here is about 4 KiB (a path buffer)
+set(REQUESTED_MAX_FRAME_SIZE 8192)
 include(DyninstWarnings)
 include(DyninstTestRequirements)
 

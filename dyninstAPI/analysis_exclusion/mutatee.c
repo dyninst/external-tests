@@ -15,7 +15,7 @@ extern int toc_get(void);
 int main(int argc, char **argv)
 {
     const char *mode = (argc > 1) ? argv[1] : "run";
-    printf("    mutatee: marker=%d get=%#x\n", toc_marker(), toc_get());
+    printf("    mutatee: marker=%d get=%#x\n", toc_marker(), (unsigned)toc_get());
     fflush(stdout);
 
     if (!strcmp(mode, "dlopen"))  {

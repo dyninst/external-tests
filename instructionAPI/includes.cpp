@@ -17,6 +17,8 @@
 
 int main() {
 	namespace di = Dyninst::InstructionAPI;
-	di::ArchSpecificFormatter *f;
-	f->getInstructionString({});
+	// Never run. A volatile null pointer keeps the call well-defined and in.
+	di::ArchSpecificFormatter *volatile f = nullptr;
+	if (f)
+		f->getInstructionString({});
 }

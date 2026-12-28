@@ -10,14 +10,17 @@
 
 namespace st = Dyninst::SymtabAPI;
 
+// Never run: each block only checks that an operator<< compiles and links.
+// A pointer is a volatile null, so the call is well-defined and stays in.
 int main() {
   {
     st::ModRange x;
     std::cout << x;
   }
   {
-    st::Module *x;
-    std::cout << *x;
+    st::Module *volatile x = nullptr;
+    if (x)
+      std::cout << *x;
   }
   {
     st::Statement x;
@@ -28,8 +31,9 @@ int main() {
     std::cout << x;
   }
   {
-    st::StringTableEntry *x;
-    std::cout << *x;
+    st::StringTableEntry *volatile x = nullptr;
+    if (x)
+      std::cout << *x;
   }
   {
     st::Symbol x;
@@ -44,8 +48,9 @@ int main() {
     std::cout << x;
   }
   {
-    st::Aggregate *x;
-    std::cout << *x;
+    st::Aggregate *volatile x = nullptr;
+    if (x)
+      std::cout << *x;
   }
   {
     st::Function x;

@@ -2,10 +2,10 @@ project(dyninstAPI_plt_stub_lookup)
 
 # Holds the definition the mutatee imports, so that the call to it from the
 # executable goes through a PLT stub.
-add_library(plt_stub_def SHARED libdef.c)
+dyninst_add_library(plt_stub_def SHARED libdef.c)
 set_target_properties(plt_stub_def PROPERTIES OUTPUT_NAME def)
 
-add_executable(plt_stub_mutatee mutatee.c)
+dyninst_add_executable(plt_stub_mutatee mutatee.c)
 set_target_properties(plt_stub_mutatee PROPERTIES OUTPUT_NAME mutatee)
 target_link_libraries(plt_stub_mutatee PRIVATE plt_stub_def)
 # The call to plt_target has to go through a PLT stub, which a toolchain that
@@ -20,7 +20,7 @@ set_target_properties(
   PROPERTIES BUILD_WITH_INSTALL_RPATH TRUE INSTALL_RPATH "$ORIGIN"
 )
 
-add_executable(plt_stub_test plt_stub_test.cpp)
+dyninst_add_executable(plt_stub_test plt_stub_test.cpp)
 target_link_libraries(plt_stub_test PRIVATE Dyninst::dyninstAPI)
 target_compile_definitions(
   plt_stub_test

@@ -2,16 +2,16 @@ project(dyninstAPI_analysis_exclusion)
 
 # The library the tests exclude from analysis.  Every function in it reaches
 # global data, so on ppc64 a call into it needs a correct TOC pointer.
-add_library(exclusion_toc SHARED toclib.c)
+dyninst_add_library(exclusion_toc SHARED toclib.c)
 set_target_properties(exclusion_toc PROPERTIES OUTPUT_NAME toc)
 
 # dlopen'd after attach: A matches the exclusion pattern, B does not.
-add_library(exclusion_plugA SHARED plugA.c)
+dyninst_add_library(exclusion_plugA SHARED plugA.c)
 set_target_properties(exclusion_plugA PROPERTIES OUTPUT_NAME plugA)
-add_library(exclusion_plugB SHARED plugB.c)
+dyninst_add_library(exclusion_plugB SHARED plugB.c)
 set_target_properties(exclusion_plugB PROPERTIES OUTPUT_NAME plugB)
 
-add_executable(exclusion_mutatee mutatee.c)
+dyninst_add_executable(exclusion_mutatee mutatee.c)
 set_target_properties(exclusion_mutatee PROPERTIES OUTPUT_NAME mutatee)
 target_link_libraries(exclusion_mutatee PRIVATE exclusion_toc ${CMAKE_DL_LIBS})
 # Each test copies the mutatee into its own directory, where it must load the

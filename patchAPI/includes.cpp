@@ -13,5 +13,5 @@
 
 int main() {
 	namespace dp = Dyninst::PatchAPI;
-	auto *a = dp::AddrSpace::create(nullptr);
+	dp::AddrSpace::create(nullptr);
 }
