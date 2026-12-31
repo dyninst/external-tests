@@ -2,8 +2,8 @@ name: Builds
 
 on:
   pull_request:
-     branches:
-        - master
+    branches:
+      - master
   workfow_dipatch:
 
 env:
@@ -33,11 +33,11 @@ jobs:
 
       - name: Build
         run: |
-           flags="-DCMAKE_C_FLAGS='-Werror' -DCMAKE_CXX_FLAGS='-Werror' -DCMAKE_CXX_STANDARD=17"
-           flags+="-DCMAKE_C_COMPILER=${{ matrix.cc }} -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} "
-           cmake . -DDyninst_DIR=/dyninst/install/lib/cmake/Dyninst $flags
-           cmake --build . --parallel $NUM_BUILD_JOBS
+          flags="-DCMAKE_C_FLAGS='-Werror' -DCMAKE_CXX_FLAGS='-Werror' -DCMAKE_CXX_STANDARD=17"
+          flags+="-DCMAKE_C_COMPILER=${{ matrix.cc }} -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} "
+          cmake . -DDyninst_DIR=/dyninst/install/lib/cmake/Dyninst $flags
+          cmake --build . --parallel $NUM_BUILD_JOBS
 
       - name: Run
-        run: |
+        run: |-
           ctest .
