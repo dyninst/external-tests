@@ -1,4 +1,3 @@
-#include "Annotatable.h"
 #include "Buffer.h"
 #include "compiler_annotations.h"
 #include "compiler_diagnostics.h"
@@ -21,6 +20,6 @@
 #include "VariableLocation.h"
 
 int main() {
-	Dyninst::AnnotationClass<int> ac{"string"};
-	ac.getID();
+	Dyninst::Buffer b{0, 16};
+	b.size();
 }

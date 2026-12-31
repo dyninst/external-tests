@@ -8,7 +8,6 @@
 #include "AddrLookup.h"
 #include "AddrSpace.h"
 #include "Aggregate.h"
-#include "Annotatable.h"
 #include "Archive.h"
 #include "ArchSpecificFormatters.h"
 #include "basetypes.h"
