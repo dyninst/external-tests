@@ -37,7 +37,7 @@ jobs:
           esac
           flags="-DCMAKE_C_FLAGS='-Werror' -DCMAKE_CXX_FLAGS='-Werror' -DCMAKE_CXX_STANDARD=17"
           flags+="-DCMAKE_C_COMPILER=${cc} -DCMAKE_CXX_COMPILER=${cxx} "
-          cmake . -DDyninst_DIR=/dyninst/install/lib/cmake/Dyninst $flags
+          cmake . -DDyninst_ROOT=/dyninst/install $flags
           cmake --build . --parallel $NUM_BUILD_JOBS
 
       - name: Run
