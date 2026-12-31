@@ -7,7 +7,7 @@ on:
   workfow_dipatch:
 
 jobs:
-  gcc:
+  build:
     permissions:
       packages: read
     runs-on: ubuntu-latest
@@ -16,7 +16,14 @@ jobs:
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.github_token }}
-    name: gcc
+    strategy:
+      matrix:
+        include:
+          - cc: gcc
+            cxx: g++
+          - cc: clang
+            cxx: clang++
+    name: ${{ matrix.cc }}
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -26,33 +33,7 @@ jobs:
         run: |
            cd tests
            flags="-DCMAKE_C_FLAGS='-Werror' -DCMAKE_CXX_FLAGS='-Werror' -DCMAKE_CXX_STANDARD=17"
-           cmake . -DDyninst_DIR=/dyninst/install/lib/cmake/Dyninst $flags
-           cmake --build .
-      - name: Run tests
-        run: |
-          cd tests
-          ctest .
-
-  clang:
-    permissions:
-      packages: read
-    runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/dyninst/amd64/ubuntu-20.04:latest
-      credentials:
-        username: ${{ github.actor }}
-        password: ${{ secrets.github_token }}
-    name: clang
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v3
-        with:
-          path: tests
-      - name: Build tests
-        run: |
-           cd tests
-           flags="-DCMAKE_C_FLAGS='-Werror' -DCMAKE_CXX_FLAGS='-Werror' -DCMAKE_CXX_STANDARD=17"
-           flags="$flags -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ "
+           flags+="-DCMAKE_C_COMPILER=${{ matrix.cc }} -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} "
            cmake . -DDyninst_DIR=/dyninst/install/lib/cmake/Dyninst $flags
            cmake --build .
       - name: Run tests
