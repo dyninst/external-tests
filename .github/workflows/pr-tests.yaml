@@ -23,12 +23,15 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-25.04, fedora-43]
+        compiler: [gcc, clang]
         include:
-          - cc: gcc
+          - compiler: gcc
+            cc: gcc
             cxx: g++
-          - cc: clang
+          - compiler: clang
+            cc: clang
             cxx: clang++
-    name: ${{ matrix.os }}, ${{ matrix.cc }}
+    name: ${{ matrix.os }}, ${{ matrix.compiler }}
     steps:
       - name: Checkout Dyninst
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
