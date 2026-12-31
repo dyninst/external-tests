@@ -2,58 +2,47 @@ name: Builds
 
 on:
   pull_request:
-     branches:
-        - master
-jobs:
-  gcc:
-    permissions:
-      packages: read
-    runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/dyninst/amd64/ubuntu-20.04:latest
-      credentials:
-        username: ${{ github.actor }}
-        password: ${{ secrets.github_token }}
-    name: gcc
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v3
-        with:
-          path: tests
-      - name: Build tests
-        run: |
-           cd tests
-           flags="-DCMAKE_C_FLAGS='-Werror' -DCMAKE_CXX_FLAGS='-Werror' -DCMAKE_CXX_STANDARD=17"
-           cmake . -DDyninst_DIR=/dyninst/install/lib/cmake/Dyninst $flags
-           cmake --build .
-      - name: Run tests
-        run: |
-          cd tests
-          ctest .
+    branches:
+      - master
+  workflow_dispatch:
 
-  clang:
+env:
+  NUM_BUILD_JOBS: 4
+
+jobs:
+  build:
     permissions:
       packages: read
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/dyninst/amd64/ubuntu-20.04:latest
+      image: ghcr.io/dyninst/amd64/${{ matrix.os }}:latest
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.github_token }}
-    name: clang
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-25.04, fedora-43]
+        compiler: [gcc, clang]
+    name: ${{ matrix.os }}, ${{ matrix.compiler }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
-        with:
-          path: tests
-      - name: Build tests
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build
+        shell: bash
         run: |
-           cd tests
-           flags="-DCMAKE_C_FLAGS='-Werror' -DCMAKE_CXX_FLAGS='-Werror' -DCMAKE_CXX_STANDARD=17"
-           flags="$flags -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ "
-           cmake . -DDyninst_DIR=/dyninst/install/lib/cmake/Dyninst $flags
-           cmake --build .
-      - name: Run tests
-        run: |
-          cd tests
-          ctest .
+          case "${{ matrix.compiler }}" in
+            clang) cc=clang; cxx=clang++; ;;
+              gcc) cc=gcc; cxx=g++; ;;
+          esac
+          flags="-DDYNINST_WARNINGS_AS_ERRORS=ON -DCMAKE_CXX_STANDARD=17 "
+          flags+="-DCMAKE_C_COMPILER=${cc} -DCMAKE_CXX_COMPILER=${cxx} "
+          cmake . -DDyninst_ROOT=/dyninst/install $flags
+          cmake --build . --parallel $NUM_BUILD_JOBS
+
+      - name: Run
+        shell: bash
+        run: |-
+          export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib
+          ctest . --verbose --no-tests=error
