@@ -28,7 +28,7 @@ jobs:
             cxx: g++
           - cc: clang
             cxx: clang++
-    name: ${{ matrix.cc }}
+    name: ${{ matrix.os }}, ${{ matrix.cc }}
     steps:
       - name: Checkout Dyninst
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
