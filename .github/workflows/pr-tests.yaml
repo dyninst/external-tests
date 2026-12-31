@@ -25,18 +25,15 @@ jobs:
             cxx: clang++
     name: ${{ matrix.cc }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v3
-        with:
-          path: tests
+      - name: Checkout Dyninst
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
       - name: Build tests
         run: |
-           cd tests
            flags="-DCMAKE_C_FLAGS='-Werror' -DCMAKE_CXX_FLAGS='-Werror' -DCMAKE_CXX_STANDARD=17"
            flags+="-DCMAKE_C_COMPILER=${{ matrix.cc }} -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} "
            cmake . -DDyninst_DIR=/dyninst/install/lib/cmake/Dyninst $flags
            cmake --build .
       - name: Run tests
         run: |
-          cd tests
           ctest .
