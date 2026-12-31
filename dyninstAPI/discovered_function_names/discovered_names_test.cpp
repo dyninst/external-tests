@@ -76,9 +76,7 @@ static std::vector<std::string> calleeNames(BPatch_function *entry)
             names.push_back("(none)");
             continue;
         }
-        char buf[256];
-        callee->getName(buf, sizeof buf);
-        names.push_back(buf);
+        names.push_back(callee->getDemangledName());
     }
     return names;
 }
