@@ -4,7 +4,7 @@ on:
   pull_request:
     branches:
       - master
-  workflow_dipatch:
+  workflow_dispatch:
 
 env:
   NUM_BUILD_JOBS: 4
