@@ -6,6 +6,9 @@ on:
         - master
   workfow_dipatch:
 
+env:
+  NUM_BUILD_JOBS: 4
+
 jobs:
   build:
     permissions:
@@ -33,7 +36,8 @@ jobs:
            flags="-DCMAKE_C_FLAGS='-Werror' -DCMAKE_CXX_FLAGS='-Werror' -DCMAKE_CXX_STANDARD=17"
            flags+="-DCMAKE_C_COMPILER=${{ matrix.cc }} -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} "
            cmake . -DDyninst_DIR=/dyninst/install/lib/cmake/Dyninst $flags
-           cmake --build .
+           cmake --build . --parallel $NUM_BUILD_JOBS
+
       - name: Run tests
         run: |
           ctest .
