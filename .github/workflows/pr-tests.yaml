@@ -15,12 +15,13 @@ jobs:
       packages: read
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/dyninst/amd64/ubuntu-25.04:latest
+      image: ghcr.io/dyninst/amd64/${{ matrix.os }}:latest
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.github_token }}
     strategy:
       matrix:
+        os: [ubuntu-25.04, fedora-43]
         include:
           - cc: gcc
             cxx: g++
