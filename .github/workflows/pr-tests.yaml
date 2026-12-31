@@ -4,6 +4,8 @@ on:
   pull_request:
      branches:
         - master
+  workfow_dipatch:
+
 jobs:
   gcc:
     permissions:
